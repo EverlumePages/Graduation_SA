@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #05080f;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background: radial-gradient(ellipse at top, #162447 0%, #0a0f1f 55%, #05080f 100%);
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom scrollbar — keeps the magical vibe even on overflow. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0f1f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #facc15, #ca8a04);
+  border-radius: 999px;
+  border: 2px solid #0a0f1f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fde68a, #facc15);
+}
+
+/* Selection in glorious gold. */
+::selection {
+  background: rgba(250, 204, 21, 0.4);
+  color: #fff;
+}
+
+/* Text gradient utility used by ShimmerText + headings. */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #fde68a 0%, #facc15 35%, #ca8a04 65%, #fff3b0 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    120deg,
+    #fde68a 0%,
+    #facc15 25%,
+    #ffffff 50%,
+    #facc15 75%,
+    #fde68a 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Reduce motion — let Framer Motion still handle entrance, but cool the CSS loops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
