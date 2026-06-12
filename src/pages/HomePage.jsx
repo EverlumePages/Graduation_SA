@@ -62,7 +62,7 @@ export default function HomePage() {
 
         <AnimatedHeading
           text="Congratulations"
-          className="text-5xl sm:text-7xl md:text-8xl"
+          className="text-3xl sm:text-7xl md:text-8xl"
         />
         <div className="mt-2">
           <AnimatedHeading
@@ -87,51 +87,54 @@ export default function HomePage() {
           transition={{ delay: 1.1, type: 'spring', stiffness: 110, damping: 16 }}
           className="relative mt-12 flex h-[340px] w-full items-center justify-center sm:h-[420px]"
         >
-          {/* Orbiting diplomas around the cap */}
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              className="absolute"
-              animate={{ rotate: 360 }}
-              transition={{
-                duration: 18 + i * 6,
-                ease: 'linear',
-                repeat: Infinity,
-              }}
-              style={{
-                width: 360 + i * 80,
-                height: 360 + i * 80,
-              }}
-            >
+          {/* Scale wrapper — shrinks orbit + cap on mobile to prevent overflow */}
+          <div className="relative flex items-center justify-center max-sm:scale-[0.65]">
+            {/* Orbiting diplomas around the cap */}
+            {[0, 1, 2].map((i) => (
               <motion.div
+                key={i}
                 className="absolute"
-                style={{
-                  left: '50%',
-                  top: 0,
-                  transform: 'translateX(-50%)',
-                }}
-                animate={{ rotate: -360 }}
+                animate={{ rotate: 360 }}
                 transition={{
                   duration: 18 + i * 6,
                   ease: 'linear',
                   repeat: Infinity,
                 }}
+                style={{
+                  width: 360 + i * 80,
+                  height: 360 + i * 80,
+                }}
               >
-                <Diploma size={42 - i * 6} unrolled />
+                <motion.div
+                  className="absolute"
+                  style={{
+                    left: '50%',
+                    top: 0,
+                    transform: 'translateX(-50%)',
+                  }}
+                  animate={{ rotate: -360 }}
+                  transition={{
+                    duration: 18 + i * 6,
+                    ease: 'linear',
+                    repeat: Infinity,
+                  }}
+                >
+                  <Diploma size={42 - i * 6} unrolled />
+                </motion.div>
               </motion.div>
+            ))}
+            <Mortarboard3D size={300} />
+            {/* Hanging tassel from the cap (decorative, below) */}
+            <motion.div
+              className="absolute"
+              style={{ bottom: 30, left: 'calc(50% + 70px)' }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.6 }}
+            >
+              <Tassel size={28} />
             </motion.div>
-          ))}
-          <Mortarboard3D size={300} />
-          {/* Hanging tassel from the cap (decorative, below) */}
-          <motion.div
-            className="absolute"
-            style={{ bottom: 30, left: 'calc(50% + 70px)' }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.6 }}
-          >
-            <Tassel size={28} />
-          </motion.div>
+          </div>
         </motion.div>
 
         <motion.p
